@@ -1,0 +1,1088 @@
+@font-face {
+  font-family: "BBH Bartle:Regular";
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://static.figma.com/font/BBHBartle-Regular_1") format("woff2");
+}
+
+@font-face {
+  font-family: "Bevan:Italic";
+  font-style: italic;
+  font-weight: 400;
+  src: url("https://static.figma.com/font/Bevan-Italic_1") format("woff2");
+}
+
+@font-face {
+  font-family: "Boldonse:Regular";
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://static.figma.com/font/Boldonse-Regular_1") format("woff2");
+}
+
+@font-face {
+  font-family: "Bungee:Regular";
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://static.figma.com/font/Bungee-Regular_1") format("woff2");
+}
+
+@font-face {
+  font-family: "Cherish:Regular";
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://static.figma.com/font/Cherish-Regular_1") format("woff2");
+}
+
+@font-face {
+  font-family: "Karantina:Regular";
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://static.figma.com/font/Karantina-Regular_1") format("woff2");
+}
+
+@font-face {
+  font-family: "Mrs Sheppards:Regular";
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://static.figma.com/font/MrsSheppards-Regular_1") format("woff2");
+}
+
+/* Base reset (stands in for Tailwind preflight used in the Figma code layer) */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: transparent; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, small, strong { font-size: inherit; font-weight: inherit; }
+
+@layer base {
+  html {
+    background: #001eff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+  }
+}
+
+.portfolio {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  aspect-ratio: 1440 / 954;
+  overflow: hidden;
+  background: #eefffc;
+}
+
+.display-case {
+  position: absolute;
+  inset: 0;
+}
+
+.shelf-content {
+  position: absolute;
+  inset: 0;
+  transform: scale(1);
+  transform-origin: center;
+  transition:
+    filter 220ms ease,
+    transform 220ms ease;
+}
+
+.shelf-content.is-blurred {
+  pointer-events: none;
+  filter: blur(11px) brightness(0.62) saturate(0.72);
+  transform: scale(1.015);
+}
+
+.cabinet {
+  position: absolute;
+  top: 0;
+  left: 19.44%;
+  width: 80.56%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.image-layer {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bottle-layer {
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% 92%;
+}
+
+.bottle-layer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.bottle-layer:hover,
+.bottle-layer:focus-visible {
+  z-index: 6;
+  animation: bottle-shake 260ms ease-in-out;
+  outline: none;
+}
+
+@keyframes bottle-shake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  22% {
+    transform: rotate(-2.4deg);
+  }
+
+  48% {
+    transform: rotate(2deg);
+  }
+
+  72% {
+    transform: rotate(-1.1deg);
+  }
+}
+
+.fitted-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.cropped-image {
+  position: absolute;
+  width: 100%;
+  max-width: none;
+}
+
+.gum-interaction {
+  position: absolute;
+  top: 65.72%;
+  left: 63.33%;
+  z-index: 1;
+  width: 21.74%;
+  height: 32.81%;
+  cursor: grab;
+}
+
+.gum-interaction:active {
+  cursor: grabbing;
+}
+
+.gum-box,
+.gum-pack {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+}
+
+.gum-box {
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.gum-pack {
+  top: 21.43%;
+  left: 9.94%;
+  z-index: 1;
+  width: 78.56%;
+  height: 78.6%;
+  transform-origin: 50% 90%;
+  transition:
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 560ms ease,
+    z-index 0s linear 560ms;
+  will-change: transform;
+}
+
+.gum-interaction:hover,
+.gum-interaction:focus-visible {
+  z-index: 5;
+}
+
+.gum-interaction:hover .gum-pack,
+.gum-interaction:focus-visible .gum-pack {
+  z-index: 3;
+  transform: translateY(-45%) rotate(-2deg) scale(1.025);
+  filter: drop-shadow(0 12px 10px rgb(0 0 0 / 24%));
+  transition-delay: 0s;
+}
+
+.gum-interaction:focus-visible {
+  outline: 3px solid #00ea3e;
+  outline-offset: 3px;
+}
+
+.bottle-focus {
+  position: absolute;
+  inset: 0 0 0 19.44%;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.focus-backdrop {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-out;
+  background: rgb(238 255 252 / 12%);
+}
+
+.focused-bottle-frame {
+  position: relative;
+  z-index: 1;
+  height: 74%;
+  max-width: 72%;
+  overflow: hidden;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 28%));
+  animation: bottle-focus-in 260ms cubic-bezier(0.2, 0.9, 0.28, 1.2) both;
+  pointer-events: none;
+}
+
+.bottle-focus.is-tab-focus .focused-bottle-frame {
+  width: 35%;
+  height: 76%;
+  max-width: none;
+  aspect-ratio: auto !important;
+  animation:
+    bottle-focus-in 260ms cubic-bezier(0.2, 0.9, 0.28, 1.2) both,
+    walk-bottle-shift 300ms cubic-bezier(0.2, 0.82, 0.24, 1) 620ms forwards;
+}
+
+@keyframes bottle-focus-in {
+  from {
+    opacity: 0;
+    transform: scale(0.72) rotate(-2deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes walk-bottle-shift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-45%);
+  }
+}
+
+/* The pop-up tab is a scaled-up copy of the real sidebar tab, so it always matches. */
+.focus-project-tab {
+  --tab-scale: 1.35;
+  position: absolute;
+  top: 50%;
+  left: 53.5%;
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0;
+  transform-origin: 0 50%;
+  transform: translate(70vw, -50%) rotate(1deg) scale(var(--tab-scale));
+  animation:
+    walk-tab-arrive 240ms cubic-bezier(0.2, 0.9, 0.28, 1.1) 620ms forwards,
+    walk-tab-flash 760ms ease-in-out 860ms infinite alternate;
+}
+
+/* ---------- Fuel of the Party bottle: knocked over, acid, hole, smash (fuel.js) ---------- */
+
+.fuel-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fuel-fx-front {
+  z-index: 7;
+}
+
+/* The knocked-over bottle lies in front of the two it knocks into. */
+[data-fuel].is-wrecked {
+  z-index: 6;
+}
+
+.fuel-fx svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fuel-grow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-wrecked {
+  pointer-events: none !important;
+}
+
+.bottle-layer.is-falling {
+  z-index: 5;
+}
+
+.fuel-stream {
+  position: absolute;
+  transform-origin: top;
+  border-radius: 2px;
+  background: linear-gradient(to right, #6fd81a, #d9ff6e 45%, #7fe324);
+  box-shadow: 0 0 6px #8aff2c;
+}
+
+.fuel-smoke {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(104 112 78 / 70%), rgb(130 140 100 / 38%) 45%, transparent 70%);
+  filter: blur(6px);
+  opacity: 0;
+}
+
+.fuel-drop {
+  position: absolute;
+  width: 4px;
+  height: 7px;
+  margin-left: -2px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: #a6ff3a;
+  box-shadow: 0 0 6px #7dff00;
+}
+
+.fuel-shard-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.fuel-shard {
+  position: absolute;
+  background-size: 100% 100%;
+}
+
+.fuel-glint {
+  position: absolute;
+  width: 4px;
+  height: 3px;
+  background: rgb(240 252 255 / 90%);
+  clip-path: polygon(0 100%, 50% 0, 100% 80%);
+}
+
+.fuel-splash {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.fuel-puddle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--liquid), color-mix(in srgb, var(--liquid) 50%, transparent) 70%, transparent);
+  opacity: 0;
+}
+
+/* ---------- Cockroach: hover for a tiny "help me" speech bubble ---------- */
+
+.cockroach {
+  z-index: 3;
+  overflow: visible;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cockroach:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.cockroach.is-dead {
+  pointer-events: none;
+}
+
+.roach-bubble {
+  position: absolute;
+  bottom: 52%;
+  left: 21%; /* tail points at the roach's head */
+  padding: 3px 6px 4px;
+  border: 1px solid #222;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+  opacity: 0;
+  transform: scale(0.4) translateY(6px);
+  transform-origin: 10% 100%;
+  transition:
+    opacity 120ms ease,
+    transform 160ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  pointer-events: none;
+}
+
+/* The little tail pointing down at the roach. */
+.roach-bubble::before,
+.roach-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 7px;
+  border: 4px solid transparent;
+  border-top-color: #222;
+  border-bottom: 0;
+}
+
+.roach-bubble::after {
+  left: 8px;
+  margin-top: -1px;
+  border-width: 3px;
+  border-top-color: #fff;
+}
+
+.cockroach.is-talking .roach-bubble,
+.cockroach:not(.is-dead):hover .roach-bubble {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Words appear in time with the squeaky voice. */
+.roach-bubble span {
+  opacity: 0;
+}
+
+.cockroach.is-talking .roach-bubble span,
+.cockroach:hover .roach-bubble span {
+  animation: roach-word 1ms linear forwards;
+}
+
+.cockroach.is-talking .roach-bubble span:nth-child(1),
+.cockroach:hover .roach-bubble span:nth-child(1) { animation-delay: 60ms; }
+.cockroach.is-talking .roach-bubble span:nth-child(2),
+.cockroach:hover .roach-bubble span:nth-child(2) { animation-delay: 300ms; }
+
+/* ---------- Cockroach: click to zoom in and decide his fate (roach.js) ---------- */
+
+/* Zoom the whole display case into its bottom-right corner. */
+.shelf-content.roach-origin {
+  transform-origin: 100% 100%;
+  transition:
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 220ms ease;
+}
+
+.shelf-content.is-roach-zoom {
+  transform: scale(3);
+}
+
+.roach-choice {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+}
+
+.roach-choice[hidden] {
+  display: none;
+}
+
+.roach-choice-backdrop {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+  background: rgb(0 0 0 / 18%);
+}
+
+/* Styled like the sidebar: blue, yellow Arial Black, chunky black borders. */
+.roach-choice-panel {
+  position: absolute;
+  top: 9%;
+  left: 27%;
+  display: grid;
+  gap: 12px;
+  width: min(380px, 34%);
+  padding: 18px;
+  border: 4px solid #000;
+  background: #001eff;
+  color: #ffd900;
+  font-family: "Arial Black", Arial, sans-serif;
+  text-shadow: 0 3px 3px rgb(0 0 0 / 25%);
+  animation: roach-panel-in 260ms cubic-bezier(0.3, 1.5, 0.5, 1) 300ms both;
+}
+
+.roach-choice-panel p {
+  font-size: clamp(16px, 1.7vw, 24px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.roach-choice-btn {
+  padding: 10px 12px;
+  border: 4px solid #000;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: clamp(13px, 1.25vw, 18px);
+  letter-spacing: -0.03em;
+  text-align: left;
+  text-shadow: none;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.roach-choice-btn:hover,
+.roach-choice-btn:focus-visible {
+  transform: translateX(3%);
+  filter: brightness(1.08);
+  outline: none;
+}
+
+.roach-choice-btn:focus-visible {
+  box-shadow: 0 0 0 3px #ffd900;
+}
+
+.roach-kill {
+  background: #ff0004;
+  color: #fff;
+}
+
+.roach-spare {
+  background: #00ea3e;
+  color: #000;
+}
+
+@keyframes roach-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The squish. */
+.roach-shadow {
+  position: absolute;
+  inset: -30% -10%;
+  z-index: 2;
+  background: radial-gradient(ellipse 45% 40% at 55% 60%, rgb(0 0 0 / 60%), rgb(0 0 0 / 25%) 55%, transparent 75%);
+  pointer-events: none;
+}
+
+.roach-splat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.roach-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #fff;
+  pointer-events: none;
+}
+
+@keyframes roach-word {
+  to { opacity: 1; }
+}
+
+/* ---------- Spotlight (hovering a sidebar tab lights its item on the shelf) ---------- */
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+/* Turning on: a quick stutter like a real lamp warming up. */
+.spotlight.is-on {
+  opacity: 1;
+  animation: spotlight-on 520ms linear;
+}
+
+@keyframes spotlight-on {
+  0% { opacity: 0; }
+  10% { opacity: 0.85; }
+  16% { opacity: 0.25; }
+  28% { opacity: 1; }
+  36% { opacity: 0.7; }
+  48%, 100% { opacity: 1; }
+}
+
+/* The room goes dark except for soft-edged pools around each lit item. */
+.spot-dark {
+  position: absolute;
+  inset: 0;
+  background: rgb(3 3 10 / 80%);
+  -webkit-mask-image: var(--holes);
+  mask-image: var(--holes);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* The beam coming down from above; blurred on the outside so its edges are soft. */
+.spot-beam {
+  position: absolute;
+  inset: 0;
+  filter: blur(9px);
+  mix-blend-mode: screen;
+}
+
+.spot-beam-shape {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(255 246 222 / 4%) 0%,
+    rgb(255 246 222 / 11%) 45%,
+    rgb(255 246 222 / 20%) 100%
+  );
+}
+
+/* Dust drifting through the light. */
+.spot-beam-shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1.2px 1.2px at 20% 30%, #fff8e6 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 60%, #fff8e6 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 45% 85%, #fff8e6 50%, transparent 100%),
+    radial-gradient(1px 1px at 85% 15%, #fff8e6 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 10% 70%, #fff8e6 50%, transparent 100%);
+  background-size: 90px 130px;
+  animation: spot-dust 14s linear infinite;
+}
+
+@keyframes spot-dust {
+  from { background-position: 0 0; }
+  to { background-position: 40px -260px; }
+}
+
+/* Warm hot spot on the item itself. */
+.spot-hot {
+  position: absolute;
+  background: radial-gradient(
+    ellipse 55% 50% at 50% 42%,
+    rgb(255 244 215 / 45%) 0%,
+    rgb(255 244 215 / 15%) 50%,
+    transparent 100%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Pool of light on the shelf under the item. */
+.spot-pool {
+  position: absolute;
+  background: radial-gradient(closest-side, rgb(255 242 212 / 42%), rgb(255 242 212 / 12%) 60%, transparent);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+}
+
+/* The lit item gets a touch brighter and casts a shadow down onto the shelf. */
+.is-spotlit {
+  filter: brightness(1.1) contrast(1.06) drop-shadow(0 10px 7px rgb(0 0 0 / 55%));
+  transition: filter 300ms ease;
+}
+
+/* Sidebar tabs aren't clickable (hover only, for the spotlight); only the pop-up copy is. */
+.sidebar:not(.tab-stage) .project-link {
+  cursor: default;
+}
+
+/* Pop-up tab hover: brighten only (sliding would be clipped by the tab's edge). */
+.tab-stage .project-link:hover,
+.tab-stage .project-link:focus-visible {
+  transform: none;
+}
+
+.tab-stage .project-link:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: -6px;
+}
+
+/* A stand-in for the sidebar, so the copied tab inherits the same fonts and sizes. */
+.sidebar.tab-stage {
+  inset: auto;
+  min-width: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+/* Square-ish items (gum pack, headphones) get a frame in their own shape
+   instead of the tall bottle frame, so nothing is cropped. */
+.bottle-focus.is-wide-focus .focused-bottle-frame {
+  width: 42%;
+  height: auto;
+  aspect-ratio: var(--frame-ratio) !important;
+}
+
+@keyframes walk-tab-arrive {
+  to {
+    opacity: 1;
+    transform: translate(0, -50%) rotate(0deg) scale(var(--tab-scale));
+  }
+}
+
+@keyframes walk-tab-flash {
+  from {
+    filter: brightness(0.92);
+  }
+
+  to {
+    filter: brightness(1.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle-layer:hover,
+  .bottle-layer:focus-visible,
+  .focused-bottle-frame {
+    animation: none;
+  }
+
+  .shelf-content {
+    transition-duration: 1ms;
+  }
+
+  .focus-project-tab {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+
+  .bottle-focus.is-tab-focus .focused-bottle-frame {
+    transform: translateX(-45%);
+  }
+
+  .focus-project-tab {
+    opacity: 1;
+    transform: translate(0, -50%) scale(var(--tab-scale));
+  }
+
+  .gum-pack {
+    transition-duration: 1ms;
+  }
+}
+
+.sidebar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  width: 19.65%;
+  min-width: 178px;
+  overflow: hidden;
+  background: #001eff;
+  color: #ffd900;
+  font-family: "Arial Black", Arial, sans-serif;
+  text-shadow: 0 calc(4 / 1440 * 100vw) calc(4 / 1440 * 100vw) rgb(0 0 0 / 25%);
+  container-type: inline-size;
+}
+
+.sidebar header {
+  position: absolute;
+  top: 20px;
+  left: 15px;
+}
+
+.sidebar h1 {
+  width: 264px;
+  height: 70px;
+  font-size: 11.307cqw;
+  line-height: normal;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.sidebar header p {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 246px;
+  height: 58px;
+  font-size: 5.654cqw;
+  line-height: normal;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.project-link {
+  position: absolute;
+  left: 2.83%;
+  width: 94.35%;
+  height: 7.97%;
+  overflow: hidden;
+  border: clamp(3px, 0.28vw, 4px) solid #000;
+  color: #000;
+  text-shadow: none;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  z-index: 2;
+  transform: translateX(2%);
+  filter: brightness(1.08);
+  outline: none;
+}
+
+.walk-link {
+  top: 18.66%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #e70202;
+  font-family: "Bevan:Italic", Georgia, serif;
+  font-size: 7.42cqw;
+  font-style: italic;
+  line-height: 2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.35px #000;
+  text-shadow: 0.6px 0.6px 0 #000;
+}
+
+.smell-link {
+  top: 30.71%;
+  background: #020096;
+}
+
+.smell-link small {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  width: 85px;
+  height: 40px;
+  font-family: "Boldonse:Regular", sans-serif;
+  font-size: 2.827cqw;
+  line-height: 2;
+  letter-spacing: -0.02em;
+  white-space: pre;
+}
+
+.smell-link strong {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ff4000;
+  font-family: "Bungee:Regular", sans-serif;
+  font-size: 16.254cqw;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  -webkit-text-stroke: 1.2px #000;
+  text-shadow:
+    1px 1px 0 #000,
+    -0.5px 0.5px 0 #000;
+}
+
+.smell-link span {
+  position: absolute;
+  top: 55px;
+  left: 225px;
+  width: 42px;
+  height: 18px;
+  font-family: "Boldonse:Regular", sans-serif;
+  font-size: 3.18cqw;
+  line-height: 2;
+  letter-spacing: -0.02em;
+}
+
+.jersey-link {
+  top: 42.77%;
+  background: #e294ff;
+  color: #fff;
+  font-family: "Arial Black", Arial, sans-serif;
+}
+
+.jersey-link small,
+.jersey-link strong {
+  position: absolute;
+  left: 2.6%;
+  white-space: nowrap;
+}
+
+.jersey-link small {
+  top: 0;
+  width: 161px;
+  height: 17px;
+  font-size: 3.534cqw;
+  line-height: 2;
+  letter-spacing: -0.02em;
+}
+
+.jersey-link strong {
+  top: 9px;
+  width: 269px;
+  height: 52px;
+  font-size: 10.247cqw;
+  line-height: 2;
+  letter-spacing: -0.09em;
+  -webkit-text-stroke: 0.25px rgb(255 255 255 / 85%);
+  text-shadow: 1px 1px 0 #bd69d8;
+}
+
+.visual-link {
+  top: 54.82%;
+  background: #00ea3e;
+  font-family: "BBH Bartle:Regular", sans-serif;
+}
+
+.visual-link i {
+  position: absolute;
+  top: 2px;
+  width: 15px;
+  height: 53px;
+  background: #fff;
+}
+
+.visual-link i:nth-child(1) { left: 10px; }
+.visual-link i:nth-child(2) { left: 33px; }
+.visual-link i:nth-child(3) { left: 56px; height: 42px; }
+
+.visual-link strong {
+  position: absolute;
+  top: 9px;
+  left: 61px;
+  width: 199px;
+  height: 69px;
+  font-size: 6.714cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: right;
+  text-transform: none;
+  text-shadow: 0.7px 0.7px 0 rgb(0 0 0 / 35%);
+}
+
+.roy-link {
+  top: 66.88%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  background: #fffb00;
+  color: #c40000;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 11.307cqw;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.roy-link span {
+  display: block;
+  position: relative;
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%) scaleX(0.82);
+  transform-origin: center;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px #000;
+  text-shadow: 0.7px 0.7px 0 #000;
+}
+
+.vice-link {
+  top: 78.93%;
+  background: #ff0004;
+}
+
+.vice-link strong {
+  position: absolute;
+  top: 18px;
+  left: 9px;
+  width: 110px;
+  height: 39px;
+  color: #00b7ff;
+  font-family: "Mrs Sheppards:Regular", cursive;
+  font-size: 14.134cqw;
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: 0.08em;
+  text-align: center;
+  -webkit-text-stroke: 0.8px #fffb00;
+  text-shadow: 1px 1px 0 #fffb00;
+}
+
+.vice-link span {
+  position: absolute;
+  top: 15px;
+  left: 129px;
+  width: 121px;
+  height: 39px;
+  color: #00b7ff;
+  font-family: "Karantina:Regular", sans-serif;
+  font-size: 14.134cqw;
+  line-height: 1.03;
+  letter-spacing: 0.08em;
+  text-align: center;
+  -webkit-text-stroke: 0.65px #fffb00;
+  text-shadow: 0.8px 0.8px 0 #fffb00;
+}
+
+.footer-label {
+  position: absolute;
+  top: 94.13%;
+  left: 2.83%;
+  width: 246px;
+  height: 23px;
+  font-size: 5.654cqw;
+  line-height: normal;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+
+@media (max-width: 640px) {
+  .portfolio {
+    min-height: 100dvh;
+    aspect-ratio: auto;
+  }
+
+  .display-case {
+    left: 178px;
+    min-width: 760px;
+  }
+
+  .cabinet {
+    left: 0;
+    width: 100%;
+  }
+
+  .image-layer {
+    transform: translateX(-19.44vw);
+  }
+
+  .sidebar {
+    width: 178px;
+  }
+}
+.bottle-focus[hidden],
+.focus-project-tab[hidden] {
+  display: none !important;
+}
